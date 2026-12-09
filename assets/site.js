@@ -122,14 +122,15 @@ document.querySelectorAll('.row-head').forEach(function(btn){
 })();
 /* rev6: tap a community tile to show its text (touch screens) */
 document.querySelectorAll('.tile').forEach(function(t){ t.addEventListener('click',function(){ t.classList.toggle('text'); }); });
-/* rev13: forms. Paste your Formspree form address below (e.g. https://formspree.io/f/abcdwxyz)
-   and every form sends directly to your inbox, with CV uploads. Left empty, forms fall back to a ready-written email. */
+/* Forms: each form opens a ready-written email to hello@1arecruitment.com.
+   To send forms through a form service later, put its endpoint address between the quotes below. */
 var FORM_ENDPOINT = '';
 (function(){
   var forms=[].slice.call(document.querySelectorAll('form[data-subject]'));
   forms.forEach(function(f){
     var note=f.querySelector('.form-note');
     var file=f.querySelector('input[type=file]');
+    if(FORM_ENDPOINT){ f.action=FORM_ENDPOINT; f.method='POST'; }
     if(note) note.textContent = FORM_ENDPOINT ? 'Your details are sent securely to 1A.' : (file ? 'This opens a ready-written email. Please attach your CV before you send it.' : 'This opens a ready-written email.');
     if(file && !FORM_ENDPOINT){ file.closest('label').style.display='none'; file.required=false; }
     f.addEventListener('submit',function(e){
@@ -150,6 +151,7 @@ var FORM_ENDPOINT = '';
       }
       var lines=[]; data.forEach(function(v,k){ if(typeof v==='string') lines.push(k+': '+(v==='on'?'Yes':v)); });
       location.href='mailto:hello@1arecruitment.com?subject='+encodeURIComponent(f.dataset.subject)+'&body='+encodeURIComponent(lines.join('\n'));
+      if(note) note.innerHTML='Your email app should now open with your message ready. Please press Send. If nothing opened, email us at <a href="mailto:hello@1arecruitment.com">hello@1arecruitment.com</a>.';
     });
   });
 })();
