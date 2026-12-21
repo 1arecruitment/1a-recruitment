@@ -225,3 +225,6 @@ input[type=file]{padding:10px 0;color:var(--muted);font:inherit}.form-done{font-
 .privacy{text-align:left}.privacy h2{font-size:1.5rem;margin:44px 0 14px}.privacy ul{padding-left:18px}.privacy li{margin:8px 0;color:#a3a3a3}.privacy b{color:#ececec;font-weight:400}
 .trio.native.cols4{max-width:1320px;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.trio.native.cols4 .tile .reveal{font-size:.92rem;padding:20px}@media(max-width:820px){.trio.native.cols4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;gap:16px}}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.grid.three{grid-template-columns:1fr}}
+.founder-float .portrait,.founderpage .portrait{width:220px;max-width:220px;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+@media(max-width:820px){.founderpage .portrait{width:42%}}
+@media(max-width:560px){.founder-float .portrait{width:42%}}
