@@ -35,24 +35,8 @@
 
   if(reduce) return;
 
-  /* Scroll reveal: fade and rise into place */
-  var sel=['main section .wrap > :not(.grid):not(.passrow):not(form):not(.rows):not(.cards):not(.steps)','main .split > *','main .grid > div',
-           'main .trio figure','main .passrow','main form','main .rows .row','main .cards .card','main .article > *','main .steps'];
-  var els=[].slice.call(d.querySelectorAll(sel.join(','))).filter(function(el){return !el.closest('.hero');});
-  els.forEach(function(el){
-    el.classList.add('rv');
-    var parent=el.parentElement;
-    if(parent && (parent.classList.contains('grid')||parent.classList.contains('rows')||parent.classList.contains('cards')||parent.classList.contains('trio'))){
-      var idx=[].indexOf.call(parent.children, el); el.style.transitionDelay=(idx*0.15)+'s';
-    }
-  });
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
-  },{rootMargin:'0px 0px -8% 0px', threshold:0.08});
-  els.forEach(function(el){ io.observe(el); });
-
   /* Image drift: images move slightly slower than the page */
-  var drift=[].slice.call(d.querySelectorAll('main .split img, main img.drift'));
+  var drift=[].slice.call(d.querySelectorAll('main .split img, main img.drift')).filter(function(img){return img.classList.contains('portrait') || /amy-byrne/.test(img.getAttribute('src')||'') || img.closest('.hero');});
   drift.forEach(function(img){ img.classList.add('drifting'); });
   var ticking=false;
   function onDrift(){
